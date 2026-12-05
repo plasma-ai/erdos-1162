@@ -22,12 +22,10 @@ project:
     the number at or below a standardized logarithmic threshold, and the
     number with log order per point near 3/8, all without an upper count.
   authors:
-    - "Ryan Pettry"
+    - "Plasma AI"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ryan Pettry"
-    - "Jacob Parish"
-    - "Andrew Turner"
+    - "Plasma AI"
 
 classification:
   arxiv: ["math.GR", "math.CO"]
