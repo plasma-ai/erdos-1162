@@ -1,0 +1,474 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1162: counts and orders of subgroups of the symmetric group"
+  description: >-
+    A Lean proof that the number of subgroups of the symmetric group S_n is
+    asymptotic to Amir Sarid's explicit leading term L_n, denoted here by
+    M_n = n! G_R [y^R] (1 + y/6)^ε exp(y/2 + y²/6 + y⁴/384), where R = ⌊n/2⌋,
+    ε = n mod 2 and G_R is the number of subspaces of the binary vector space
+    of dimension R, and that the order of a uniformly chosen subgroup H
+    satisfies a Gaussian law: (log₂ |H| − μ_n) / σ_n converges in
+    distribution to the standard normal law, with explicit μ_n and σ_n, so
+    log₂ |H| / n tends to 3/8 in probability. Every subgroup counts once, so
+    conjugate subgroups count separately. The counting theorem proves the
+    relative limit. The exponential error estimate is from Sarid's written
+    argument. To our knowledge, as of the targeted public search on
+    2026-11-25, the proof of the Gaussian CDF limit for all subgroups
+    with this normalization is new. Marquardt recorded the candidate count
+    for both parities, the even-degree order heuristic and the concentration
+    conjecture. The project also proves lower bounds for the subgroup count,
+    the number at or below a standardized logarithmic threshold, and the
+    number with log order per point near 3/8, all without an upper count.
+  authors:
+    - "Ryan Pettry"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Pettry"
+    - "Jacob Parish"
+    - "Andrew Turner"
+
+classification:
+  arxiv: ["math.GR", "math.CO"]
+  msc2020: ["20B35", "05A16"]
+
+sources:
+  - title: "Erdős Problem 1162 on Erdős Problems AI"
+    authors: ["Plasma AI"]
+    id: "https://erdosproblems.ai/wiki/problems/group_theory/E1162"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Accessed 2026-12-03. Plasma AI's wiki. Its formulation reads the
+      statistical question as asking for a limit law for the order of a
+      uniformly chosen subgroup.
+  - title: "Erdős Problem #1162"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/1162"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-25. Bloom's catalog entry supplies the problem number
+      and statement. It recorded one proof claim, by Amir Sarid, for the
+      counting question.
+  - title: "Some of Paul's favorite problems"
+    contributors:
+      - name: "Paul Erdős"
+        role: "Co-poser of the problem in entry 5.73"
+      - name: "Pál Turán"
+        role: "Co-poser of the problem in entry 5.73"
+    id: "https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf"
+    type: "book"
+    relationship: "background"
+    note: >-
+      The 1999 Budapest conference booklet includes the count and order
+      questions in entry 5.73. Bloom cites the booklet as Va99.
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1162.lean"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/a02e7e522c5b06d487a9038b74ad0712e67ba674/FormalConjectures/ErdosProblems/1162.lean"
+    type: "other"
+    relationship: "background"
+    note: >-
+      At commit a02e7e522c5b06d487a9038b74ad0712e67ba674. Erdos1162.f counts
+      the same subgroups as Challenge.lean. The placeholder erdos_1162.answer
+      leaves the intended formula unspecified. The entry covers the count,
+      and this development defines its statements independently.
+  - title: "Asymptotic results for permutation groups"
+    authors: ["L. Pyber"]
+    id: "doi:10.1090/dimacs/011/14"
+    location: "https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/1993/93-09.html"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Groups and Computation, DIMACS Ser. Discrete Math. Theoret. Comput. Sci.
+      11 (1993), 197–219. Proves that the logarithm of the number of
+      subgroups of S_n has order n².
+  - title: "Subgroups of symmetric groups: enumeration and asymptotic properties"
+    authors: ["C. M. Roney-Dougal", "G. Tracey"]
+    id: "arXiv:2503.05416"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 1 proves that the base-two logarithm of the subgroup count is
+      (1/16 + o(1)) n². The written orbit estimates use its quantitative
+      upper bound with an O(n^(3/2)) correction in the exponent. The Lean
+      development proves a coarse bound with exponent (1/16 + δ) n² for
+      every δ > 0 and uses it in the count. Theorem 6 gives a lower bound
+      on the order of the Sylow 2-subgroup of a uniformly chosen subgroup
+      with probability tending to one.
+  - title: "Erdős problem #1162: working notes"
+    authors: ["Max Marquardt"]
+    id: "https://github.com/incrediblecrab/armchair-mathematics/blob/5ac76da237c3309e3a6ad9422406ad7622e2148b/NOTES.md#L389"
+    type: "other"
+    relationship: "background"
+    note: >-
+      In the revision dated 2026-09-23, §9.1 identifies the four balanced
+      even orbit actions and their generating function
+      exp(x²/2 + x⁴/6 + x⁸/384). Sections 9.7 and 9.8 give both odd-degree
+      extensions and record the benchmark for both parities under unproved
+      typicality premises. Substituting y = x² gives the displayed M_n.
+      The restricted even-degree model in §9.6 uses the same saddle
+      equation and Gaussian conditioning to predict the centering
+      correction r²/24 − r/8, leading variance r²/24 and scale n^(1/4).
+      Conjecture 9.3(ii) predicts concentration at 3/8 for uniform
+      subgroups of S_n. The notes document prior benchmarks, heuristics
+      and a conjecture. Sarid's manuscript is the source for the
+      global count result formalized here.
+  - title: "Precise asymptotics for subgroups of the symmetric group: The critical model, section capacity, and global reduction"
+    authors: ["Amir Sarid"]
+    id: "https://github.com/aimir/symmetric-subgroup-asymptotics/blob/b1f33ddf5ce490475e4e915dc7b635d1a2d2fc84/paper/main.pdf"
+    location: "https://www.erdosproblems.com/forum/thread/1162/proof-claims#proof-claim-381"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      The pinned unrefereed manuscript gives the written argument for
+      L_n (1 + O(2^(-cn))), with the critical family and both odd-degree
+      markers. The 2026-10-01 claim on Bloom's site credits ChatGPT 5.6 Sol,
+      ChatGPT 6 Astra and Claude Opus 5.5. The Lean theorem
+      subgroup_count_asymptotic formalizes the relative limit at Sarid's
+      leading term L_n, denoted M_n here. The counting proof follows Sarid's
+      critical family, lower-bound construction, orbit-deletion method and
+      boundedness induction.
+      The Lean development uses Mathlib and derives the all-subgroup
+      Gaussian limit through the critical family, with the constants
+      predicted by Marquardt's restricted even-degree heuristic.
+  - title: "On the order of uniprimitive permutation groups"
+    authors: ["L. Babai"]
+    id: "https://doi.org/10.2307/2006997"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Ann. of Math. 113 (1981), 553–568. The order bounds for primitive groups
+      follow its tuple-counting and orbital-graph arguments, which are proved
+      in Lean in Erdos1162/Babai*.lean.
+  - title: "Ueber die Classe der transitiven Substitutionengruppen"
+    authors: ["A. Bochert"]
+    id: "doi:10.1007/BF01443562"
+    location: "https://doi.org/10.1007/BF01443562"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Math. Ann. 40 (1892), 176–193. Shows that every nonidentity element of
+      a doubly transitive group of degree n not containing A_n moves at least
+      n/4 − 1 points. Erdos1162/BochertMotion.lean proves the weaker bound
+      n/10, which the primitive order bound uses.
+  - title: "On the orders of doubly transitive permutation groups, elementary estimates"
+    authors: ["L. Pyber"]
+    id: "https://doi.org/10.1016/0097-3165(93)90053-B"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Combin. Theory Ser. A 62 (1993), 361–366. Its splitting argument for
+      doubly transitive groups is proved in Lean in
+      Erdos1162/PyberSplitting.lean.
+  - title: "Minimal generation of transitive permutation groups"
+    authors: ["G. M. Tracey"]
+    id: "https://doi.org/10.1016/j.jalgebra.2018.04.030"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Algebra 509 (2018), 40–100. The written orbit notes use Theorems
+      1.1 and 1.6 and Corollary 4.27 for generator and induced-module bounds.
+      The compared Lean proof does not use these results.
+  - title: "Finite permutation groups with large abelian quotients"
+    authors: ["L. G. Kovács", "Cheryl E. Praeger"]
+    id: "https://msp.org/pjm/1989/136-2/pjm-v136-n2-p05-s.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The main theorem and corollary give the abelian quotient bounds and
+      equality cases used in the written orbit notes, with refinement (11)
+      used in the binary quotient estimates.
+  - title: "The number of invariant subspaces under a linear operator on finite vector spaces"
+    authors: ["Harald Fripertinger"]
+    id: "https://imsc.uni-graz.at/fripertinger/papers/ALCOMA-29.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 2 gives an exact invariant-subspace formula related to the
+      bound in the written class comparisons.
+  - title: "Random generation of finite and profinite groups and group enumeration"
+    authors: ["Andrei Jaikin-Zapirain", "László Pyber"]
+    id: "https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n2-p04-p.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 3.1 bounds the number of conjugacy classes of transitive
+      groups with a bounded number of generators, as used in the written
+      large-width envelope.
+  - title: "On the number of conjugacy classes of a permutation group"
+    authors: ["M. Garonzi", "A. Maróti"]
+    id: "https://arxiv.org/abs/1407.5827"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 1.1 bounds conjugacy classes of a permutation group. The
+      written affine estimates use it to bound quotient maps via characters.
+  - title: "Bounding the composition length of primitive permutation groups and completely reducible linear groups"
+    authors: ["S. P. Glasby", "Cheryl E. Praeger", "Kyle Rosa", "Gabriel Verret"]
+    id: "https://arxiv.org/abs/1712.05520"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 1.3 gives the primitive composition-length bound used in the
+      written estimates for block-kernel filtrations.
+  - title: "Maximal subgroups of small index of finite almost simple groups"
+    authors: ["A. Ballester-Bolinches", "R. Esteban-Romero", "P. Jiménez-Seral"]
+    id: "https://arxiv.org/abs/2203.16976v2"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem A(4) bounds the least index and the outer automorphism
+      group of a simple group. The written orbit notes use these estimates
+      for nonabelian layers and almost simple comparisons.
+  - title: "Permutation Groups"
+    authors: ["John D. Dixon", "Brian Mortimer"]
+    id: "doi:10.1007/978-1-4612-0731-3"
+    location: "https://doi.org/10.1007/978-1-4612-0731-3"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Tables B.2 and B.4 are the small-degree primitive group catalogs used
+      in the written orbit notes.
+  - title: "Solvability of groups of odd order"
+    authors: ["Walter Feit", "John G. Thompson"]
+    id: "https://msp.org/pjm/1963/13-3/pjm-v13-n3-s.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The written sixteen-point affine argument uses the odd-order theorem.
+      The compared Lean proof uses separate finite and structural arguments.
+  - title: "Theory of Groups of Finite Order"
+    authors: ["William Burnside"]
+    id: "https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/burnside1911.pdf"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Second edition, 1911. Section 243, Theorem II, gives the normal
+      complement result used in the written sixteen-point affine comparison.
+  - title: "A Note on Soluble Groups"
+    authors: ["Philip Hall"]
+    id: "doi:10.1112/jlms/s1-3.2.98"
+    location: "https://doi.org/10.1112/jlms/s1-3.2.98"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 2 gives Hall subgroup existence in finite soluble groups,
+      used in the written sixteen-point affine comparison.
+  - title: "Erdős #1162: exact order counts in a p-orbit slice"
+    authors: ["Patrick White"]
+    contributors:
+      - name: "Claude"
+        role: "AI assistance credited on the site"
+    id: "https://www.erdosproblemaday.com/day/1162-order-refined-p-orbit-slice"
+    type: "other"
+    relationship: "background"
+    note: >-
+      The working report dated 2026-08-11 derives exact counts by order and
+      a discrete theta order law within the p-subgroup slice with all
+      nontrivial orbits of size p. It does not solve the problem.
+  - title: "Counting symmetric-group subgroups and their order laws (blueprint)"
+    authors: ["Plasma AI"]
+    id: "https://github.com/plasma-ai/erdos-1162/blob/main/blueprint/subgroup_count_and_order.md"
+    type: "other"
+    relationship: "other"
+    note: >-
+      The prose account accompanies the Lean development. Not refereed.
+      It explains the relative count limit, which follows Sarid's method,
+      and Plasma AI's Gaussian and concentration limits. The orbit notes
+      adapt Sarid's written case analysis and cite the external results
+      they use. The Lean development is the proof of record.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a02e7e522c5b06d487a9038b74ad0712e67ba674/FormalConjectures/ErdosProblems/1162.lean"
+    relationship: "independent"
+    note: >-
+      Earlier formalization of the counting question, with the formula
+      left unspecified. This development independently defines the count
+      and also states the order question as a limit law.
+  - id: "https://github.com/aimir/symmetric-subgroup-asymptotics/tree/b1f33ddf5ce490475e4e915dc7b635d1a2d2fc84/formal"
+    relationship: "builds-on"
+    note: >-
+      In Lean 4.30.0, MarkedC4PublishedSevenTargets.lean contains a proof
+      term for the exponential-error endpoint from seven named hypotheses.
+      The upstream README also describes a six-parameter route with
+      classification inputs. No upstream file is imported or vendored. The
+      Lean proof here follows Sarid's mathematics and, in places, the
+      statements and names of his Lean lemmas. This Lean 4.35.0 development
+      proves the relative limit without a rate and identifies its benchmark
+      with the finite rational expression of Sarid's specification in
+      Erdos1162/UpstreamBenchmark.lean.
+
+status:
+  scope: >-
+    Comparator selects seven theorems. subgroup_count_asymptotic proves that
+    the number of subgroups of S_n divided by M_n tends to one.
+    subgroup_order_gaussian gives the CDF limit at or below every real
+    standardized logarithmic threshold for any positive sequence r solving
+    the saddle equation for n ≥ 2. subgroup_count_benchmark_lower,
+    subgroup_order_count_lower and subgroup_order_concentration_count_lower
+    give lower bounds for the count, the count at or below a standardized
+    logarithmic threshold, and the count near 3/8, without an upper count.
+    subgroup_order_gaussian_of_counting_asymptotic and
+    subgroup_order_concentration_of_counting_asymptotic derive the order
+    law and concentration from the relative count limit.
+    Sarid's written argument gives the exponential error and the
+    saddle-point and elementary approximations. The compared Lean limits
+    give no convergence rate. Outside the comparison,
+    IdealLocalLimit.lean proves the local limit for the binary exponent in
+    ideal configurations conditioned on degree and a specified marker.
+    The admissible odd parts are 1 in either parity and 3 in odd degree.
+    ConfigurationLocalLimit.lean relates these markers to the
+    configuration atom probabilities. LocalOrderTransfer.lean derives the
+    local limit for actual uniform subgroups conditioned on an admissible
+    odd part under an explicit exponential relative count hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol"]
+      framework: "Codex"
+      tool_setup: "Research with shell access."
+      prompting_notes: >-
+        GPT-6.2 Sol helped find the order-law proof for Plasma AI.
+    - method: "agent"
+      models: ["qwen4-max"]
+      framework: "OpenCode"
+      tool_setup: "Served through OpenRouter."
+      prompting_notes: >-
+        Qwen4 Max helped find the order-law proof for Plasma AI.
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Research with shell access."
+      prompting_notes: >-
+        Claude Opus 5.5 helped find the order-law proof for Plasma AI.
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, and Lake."
+      prompting_notes: >-
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex contributed to the Lean
+        formalization of the counting asymptotic and the order law under
+        human direction.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake, Comparator, and Python."
+      prompting_notes: >-
+        Claude Opus 5.5 contributed to the Lean formalization, literature
+        search, documentation, and verification under human direction.
+        Claude Fable 5.2 contributed to documentation and metadata.
+  notes: >-
+    The counting asymptotic is Sarid's, and the counting proof follows his
+    critical family, lower-bound construction, orbit-deletion method and
+    boundedness induction. Plasma AI proved the Gaussian order law for a
+    uniformly chosen subgroup. Marquardt's heuristic for a restricted
+    even-degree model predicted the same centering correction and leading
+    variance. Plasma AI wrote the Lean proof, which in places follows the
+    statements and names of Sarid's Lean lemmas. GPT-6.2 Sol in Codex, Qwen4
+    Max in OpenCode and Claude Opus 5.5 in Claude Code found the order-law
+    proof.
+
+fidelity:
+  divergences: >-
+    Each subgroup of S_n receives equal weight, so distinct conjugates count
+    separately, as in Sarid's theorem and formal-conjectures' Erdos1162.f.
+    The formulation at erdosproblems.ai, Plasma AI's wiki, reads the
+    statistical question as asking for a limit law. This project gives
+    convergence in distribution of the standardized base-two logarithm of
+    the order at every real threshold, together with concentration of
+    log₂ |H| / n at 3/8. For R = ⌊n/2⌋ and n ≥ 2, r is the positive solution of
+    R = r/2 + r²/3 + r⁴/96; the theorems take r as any positive sequence
+    satisfying this equation for n ≥ 2, which determines it there, and its
+    values at n = 0 and n = 1 do not affect the limits. The order statistic
+    subtracts 3R/4 + r²/24 − r/8 from log₂ |H| and divides by r/√24.
+    subgroupCountBenchmark writes G_R as the number of submodules of
+    Fin R → ZMod 2 and extracts the coefficient from Mathlib's power series;
+    it is positive for every n, and Erdos1162/UpstreamBenchmark.lean proves
+    that it equals the finite rational expression of Sarid's specification.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human project lead checked the seven statements in Challenge.lean
+    against the problem and confirmed that they formalize the claimed
+    result.
+    The mathematical arguments are given in
+    blueprint/subgroup_count_and_order.md and blueprint/order_law.md,
+    with supporting estimates in blueprint/orbit_estimates.md and
+    blueprint/affine_orbits.md. The full development builds on Lean
+    v4.35.0. Its only sorry warnings are the seven deliberate ones in
+    Challenge.lean. The seven theorems in Solution depend only on
+    propext, Classical.choice and Quot.sound.
+    scripts/StatementCheck.lean checks the counting asymptotic and its lower
+    bound, and the Gaussian order law for every positive saddle sequence,
+    both directly and via the counting and remainder hypotheses. It writes
+    out the probabilities in the Gaussian law under the counting hypothesis
+    as ratios of subgroup counts. It also checks that the saddle sequence
+    exists, that the counting benchmark is positive and equals 8 in degree
+    three, and that all seven Solution theorems and selected supporting
+    results use only the listed axioms.
+    scripts/check-lean-sources.py passes. It checks the module headers and
+    the 10,000-line limit, requires valid UTF-8 and rejects .lean symlinks.
+    Comparator, from the toolchain's lake comparator, accepts all seven
+    theorems against Challenge.lean in its paranoid mode, with Lean's
+    default and paranoid kernels, lean4lean, NanoDa, con-leche and con-ron.
+    It exported the declarations from the built modules on macOS with its
+    sandbox disabled. Plasma AI has reviewed the proof internally. No
+    independent review of the formalization has been recorded.
+
+alignment:
+  namespace: "Erdos1162"
+  statements:
+    - source: "Sarid's counting theorem, without its rate"
+      lean: "Erdos1162.subgroup_count_asymptotic"
+      module: "Solution"
+      status: "proved"
+      note: "The number of subgroups of S_n divided by M_n tends to one."
+    - source: "Gaussian law for the order of a uniformly chosen subgroup"
+      lean: "Erdos1162.subgroup_order_gaussian"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every positive sequence r solving the saddle-point equation for
+        n ≥ 2 and every real t, the fraction of subgroups with
+        (log₂ |H| − center n (r n)) / (r n / √24) ≤ t tends to Φ(t).
+    - source: "Lower bound for the number of subgroups"
+      lean: "Erdos1162.subgroup_count_benchmark_lower"
+      module: "Solution"
+      status: "proved"
+      note: "For every δ > 0, the count is eventually at least (1 − δ) M_n."
+    - source: "Lower bound for the count at or below a standardized logarithmic threshold"
+      lean: "Erdos1162.subgroup_order_count_lower"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every admissible saddle sequence, every real t and every δ > 0,
+        the count with (log₂ |H| − μ_n) / σ_n ≤ t is eventually at least
+        (Φ(t) − δ) M_n, where Φ is the standard normal CDF.
+    - source: "Gaussian order law, given the counting asymptotic"
+      lean: "Erdos1162.subgroup_order_gaussian_of_counting_asymptotic"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Under the count hypothesis, the fraction at or below each real
+        standardized logarithmic threshold t tends to Φ(t).
+    - source: "Lower bound for the number of subgroups with log order per point near 3/8"
+      lean: "Erdos1162.subgroup_order_concentration_count_lower"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every ε > 0 and δ > 0, the number of subgroups with
+        |log₂ |H| / n − 3/8| < ε is eventually at least (1 − δ) M_n.
+    - source: "Concentration of the log order per point at 3/8, given the counting asymptotic"
+      lean: "Erdos1162.subgroup_order_concentration_of_counting_asymptotic"
+      module: "Solution"
+      status: "proved"
+      note: "If the count is asymptotic to M_n, log₂ |H| / n tends to 3/8 in probability."
+
+acknowledgements: "Mathlib, formal-conjectures, and the authors of the cited mathematical sources."

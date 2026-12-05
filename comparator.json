@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos1162.subgroup_count_asymptotic", "Erdos1162.subgroup_order_gaussian", "Erdos1162.subgroup_count_benchmark_lower", "Erdos1162.subgroup_order_count_lower", "Erdos1162.subgroup_order_gaussian_of_counting_asymptotic", "Erdos1162.subgroup_order_concentration_count_lower", "Erdos1162.subgroup_order_concentration_of_counting_asymptotic"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
