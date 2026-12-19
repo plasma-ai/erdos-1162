@@ -20,6 +20,8 @@ The Lean count theorem gives the limit without a rate or closed-form approximati
 
 Plasma AI found the proof of the order law with AI agents using the models GPT-6.2 Sol, Qwen4 Max, and Claude Opus 5.5, and wrote the Lean formalization with AI agents. The counting argument is Sarid's, as credited below. Plasma AI has reviewed the proof internally. `formalization.yaml` records the models and tools used in each phase.
 
+This formalization has been [registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000037).
+
 ## The argument
 
 **Lower bound and the order law.** Marquardt's earlier critical orbit model and Sarid's critical family use `C₂` on two points, the regular Klein four-group and the dihedral group of order eight on four points, and the extraspecial group of order 32 on eight points. Sarid's family uses one fixed point or one natural `S₃` orbit when `n` is odd. The Lean proof counts exactly `M_n` labeled configurations of orbit layouts and binary subspaces. All but a vanishing fraction give distinct subgroups of the prescribed orders. The configuration law samples the four even orbit multiplicities as independent Poisson variables, adds an independent Bernoulli choice of the marker in odd degree, and conditions on the total degree. The difference of the two degree-four orbit counts gives the Gaussian fluctuation of `log₂ |H|`, which persists after conditioning. This gives the three lower bounds of `Challenge.lean` without an upper count.
